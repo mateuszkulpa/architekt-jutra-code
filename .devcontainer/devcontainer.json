@@ -1,0 +1,89 @@
+{
+  "name": "Architekt Jutra",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "installMaven": false,
+      "installGradle": false
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": true,
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "redhat.vscode-yaml",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.compile.nullAnalysis.mode": "automatic",
+        "typescript.tsdk": "src/main/frontend/node_modules/typescript/lib",
+        "eslint.workingDirectories": [
+          "src/main/frontend",
+          "plugins/warehouse",
+          "plugins/box-size",
+          "plugins/ai-description"
+        ]
+      }
+    }
+  },
+  "forwardPorts": [
+    5173,
+    8080,
+    8081,
+    9081,
+    3001,
+    3002,
+    3003,
+    3100,
+    4000,
+    5001,
+    5002,
+    5432
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "Host frontend (Vite)",
+      "onAutoForward": "openBrowser"
+    },
+    "8080": {
+      "label": "Spring Boot API"
+    },
+    "8081": {
+      "label": "MCP server"
+    },
+    "9081": {
+      "label": "MCP actuator"
+    },
+    "3001": {
+      "label": "Warehouse plugin"
+    },
+    "3002": {
+      "label": "Box Size plugin"
+    },
+    "3003": {
+      "label": "AI Description plugin"
+    },
+    "3100": {
+      "label": "Langfuse"
+    },
+    "4000": {
+      "label": "LiteLLM"
+    }
+  },
+  "postCreateCommand": ".devcontainer/post-create.sh",
+  "remoteUser": "vscode"
+}
